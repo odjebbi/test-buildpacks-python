@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Buildpacks Python App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🐍</div>
+        <h1>Test Buildpacks App</h1>
+        <p class="subtitle">Built with Cloud Native Buildpacks</p>
+        
+        <div class="badges">
+            <span class="badge">✨ Python</span>
+            <span class="badge">🚀 Flask</span>
+            <span class="badge">📦 CNB</span>
+        </div>
+
+        <div class="info-box">
+            <div class="info-item">
+                <span class="info-label">
+                    <span class="status"></span>
+                    Status
+                </span>
+                <span class="info-value" id="status">Loading...</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Python Version</span>
+                <span class="info-value" id="pythonVersion">Loading...</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Platform</span>
+                <span class="info-value" id="platform">Loading...</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Build Tool</span>
+                <span class="info-value">Cloud Native Buildpacks</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🎉 Your Flask application is running successfully!</p>
+            <p>Check the <a href="/api/info" target="_blank">/api/info</a> endpoint for more details</p>
+        </div>
+    </div>
+
+    <script>
+        fetch('/api/info')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('status').textContent = '✅ Healthy';
+                document.getElementById('pythonVersion').textContent = data.python_version.split('(')[0].trim();
+                document.getElementById('platform').textContent = data.platform;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('status').textContent = '❌ Error';
+            });
+    </script>
+</body>
+</html>
